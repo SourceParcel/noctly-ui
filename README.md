@@ -61,13 +61,13 @@ three pricing pages, onboarding, error states and landing sections. One-time pri
 
 ![Noctly UI Pro: chat](images/pro-chat.png)
 
-| Edition | Price at launch |
-|---|---|
-| Pro for React and HTML | $39 |
-| Pro for Blazor | $39 |
-| Both | $59 |
+| Edition | Price at launch | |
+|---|---|---|
+| Pro for React and HTML | $39 | [Buy](https://buy.polar.sh/polar_cl_j2S1G58sRWqHKH98H1B9YIEP4PBGs8MCtu79a1fQheS) |
+| Pro for Blazor | $39 | [Buy](https://buy.polar.sh/polar_cl_exF68unfY47OxLiBGSTxA3JqBzi8G087E6fsE0DQ0qW) |
+| Both | $59 | [Buy](https://buy.polar.sh/polar_cl_ycUK6sySzE3DJbknFxgFAiRakHJnuTp4P21hp0noH1r) |
 
-The store opens soon. The link will be here.
+You pay through [Polar](https://polar.sh) and download the ZIP archives right after the payment.
 
 ## License
 
