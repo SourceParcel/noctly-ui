@@ -67,7 +67,8 @@ three pricing pages, onboarding, error states and landing sections. One-time pri
 | Pro for Blazor | $39 | [Buy](https://buy.polar.sh/polar_cl_exF68unfY47OxLiBGSTxA3JqBzi8G087E6fsE0DQ0qW) |
 | Both | $59 | [Buy](https://buy.polar.sh/polar_cl_ycUK6sySzE3DJbknFxgFAiRakHJnuTp4P21hp0noH1r) |
 
-You pay through [Polar](https://polar.sh) and download the ZIP archives right after the payment.
+You pay through [Polar](https://polar.sh) and then download the ZIP archives. If you have ordered here before, Polar
+first sends a sign-in code to your email.
 
 ## License
 
