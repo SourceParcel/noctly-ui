@@ -1,0 +1,87 @@
+@namespace NoctlyUI.Blazor
+
+<section class="noise relative overflow-hidden border-b border-edge/70">
+    <div class="blob-a"></div>
+    <div class="blob-b"></div>
+    <div class="relative mx-auto max-w-6xl px-5 py-24 text-center md:py-32">
+        <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-edge bg-panel/70 px-3.5 py-1.5 font-mono text-xs text-dim">
+            <StatusDot />
+            10 free components · dark-first · free for any project
+        </p>
+        <h1 class="mx-auto max-w-3xl font-display text-4xl font-bold leading-[1.08] tracking-tight md:text-6xl">
+            Ship your AI product<br />with <span class="grad-text">AI-native UI</span>
+        </h1>
+        <p class="mx-auto mt-5 max-w-xl text-base text-dim md:text-lg">
+            Streaming text, token counters, model pickers, rate-limit states.
+            Components built for how AI products actually work — not a generic SaaS kit with a sparkle icon glued on.
+        </p>
+
+        <!-- prompt input as CTA -->
+        <div class="grad-border mx-auto mt-10 max-w-xl rounded-2xl bg-panel/90 p-2 text-left shadow-2xl shadow-violet/10">
+            <div class="flex items-end gap-2">
+                <div class="grow-wrap max-h-40 min-h-[48px] w-full" data-replicated-value="@_value">
+                    <textarea @bind="_value" @bind:event="oninput"
+                              @onkeydown="OnKeyDown"
+                              data-enter-submit
+                              maxlength="@MaxChars"
+                              placeholder="Try it: describe the AI app you're building…"
+                              aria-label="Describe the AI app you're building"
+                              class="w-full bg-transparent px-3 py-3 text-sm text-ink placeholder-dim/70 outline-none"></textarea>
+                </div>
+                <button @onclick="Send" aria-label="Send"
+                        class="mb-1 mr-1 grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet to-cyan text-base transition hover:opacity-90">
+                    <IconArrowUp Class="h-4 w-4" />
+                </button>
+            </div>
+            <div class="flex items-center justify-between border-t border-edge/70 px-3 py-2">
+                <span class="flex items-center gap-1.5 font-mono text-[11px] text-dim">
+                    <IconZap Class="h-3 w-3 text-cyan" /> fast · smart · your model
+                </span>
+                <span class="font-mono text-[11px] text-dim">
+                    <span class="@(NearLimit ? "text-warn" : "text-ink/80")">@_value.Length</span>/@MaxChars
+                </span>
+            </div>
+        </div>
+        @if (!string.IsNullOrEmpty(_echo))
+        {
+            <p class="mx-auto mt-4 max-w-xl font-mono text-xs text-cyan">@_echo</p>
+        }
+    </div>
+</section>
+
+@code {
+    /// <summary>Character limit for the prompt textarea, enforced natively via the HTML maxlength attribute.</summary>
+    [Parameter] public int MaxChars { get; set; } = 500;
+
+    /// <summary>Fires with the trimmed prompt text when the user sends it.</summary>
+    [Parameter] public EventCallback<string> OnSubmit { get; set; }
+
+    private string _value = "";
+    private string? _echo;
+
+    /// <summary>True once the prompt is within 10% of <see cref="MaxChars"/> — highlights the counter, matching PromptInput.</summary>
+    private bool NearLimit => _value.Length > MaxChars * 0.9;
+
+    private async Task Send()
+    {
+        var text = _value.Trim();
+        if (string.IsNullOrEmpty(text))
+        {
+            return;
+        }
+
+        var preview = text.Length > 80 ? text[..80] : text;
+        _echo = $"\u2192 queued: \"{preview}\" \u00b7 this is where your onboarding starts";
+        await OnSubmit.InvokeAsync(text);
+        _value = "";
+    }
+
+    private async Task OnKeyDown(KeyboardEventArgs e)
+    {
+        // Enter sends, Shift+Enter inserts a newline — matches the HTML/React versions.
+        if (e.Key == "Enter" && !e.ShiftKey)
+        {
+            await Send();
+        }
+    }
+}

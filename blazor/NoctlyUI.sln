@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NoctlyUI.Blazor", "NoctlyUI.Blazor\NoctlyUI.Blazor.csproj", "{EB8EEA88-2520-4B70-9B4C-C14E39F86725}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NoctlyUI.Blazor.Demo.Server", "NoctlyUI.Blazor.Demo.Server\NoctlyUI.Blazor.Demo.Server.csproj", "{185EDA07-54C3-4404-911C-AE6EA8985EBD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NoctlyUI.Blazor.Demo.Wasm", "NoctlyUI.Blazor.Demo.Wasm\NoctlyUI.Blazor.Demo.Wasm.csproj", "{4B1CB1C6-D2C2-4D1A-8807-3A4D5B82FF44}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EB8EEA88-2520-4B70-9B4C-C14E39F86725}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EB8EEA88-2520-4B70-9B4C-C14E39F86725}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EB8EEA88-2520-4B70-9B4C-C14E39F86725}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EB8EEA88-2520-4B70-9B4C-C14E39F86725}.Release|Any CPU.Build.0 = Release|Any CPU
+		{185EDA07-54C3-4404-911C-AE6EA8985EBD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{185EDA07-54C3-4404-911C-AE6EA8985EBD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{185EDA07-54C3-4404-911C-AE6EA8985EBD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{185EDA07-54C3-4404-911C-AE6EA8985EBD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4B1CB1C6-D2C2-4D1A-8807-3A4D5B82FF44}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4B1CB1C6-D2C2-4D1A-8807-3A4D5B82FF44}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4B1CB1C6-D2C2-4D1A-8807-3A4D5B82FF44}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4B1CB1C6-D2C2-4D1A-8807-3A4D5B82FF44}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

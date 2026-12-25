@@ -1,0 +1,39 @@
+@namespace NoctlyUI.Blazor
+@implements IDisposable
+
+<p class="min-h-[96px] text-sm leading-relaxed text-ink/90">
+    <span>@_output</span><span class="cursor"></span>
+</p>
+
+@code {
+    private const string DefaultText = "Streaming keeps users engaged during long generations. Render tokens as they arrive, keep the cursor blinking, and let people stop or regenerate at any point — perceived speed matters more than raw latency.";
+
+    /// <summary>Text to stream out word by word. Give this component a new @@key (e.g. an incrementing "run" number)
+    /// from the parent to restart the stream — that forces a fresh mount, which re-triggers OnInitializedAsync
+    /// below, the same way React's <c>key={run}</c> restarts a stream effect.</summary>
+    [Parameter] public string Text { get; set; } = DefaultText;
+
+    private string _output = "";
+    private readonly CancellationTokenSource _cts = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        var words = Text.Split(' ');
+        for (var i = 0; i < words.Length; i++)
+        {
+            if (_cts.IsCancellationRequested) return;
+            _output += (i == 0 ? "" : " ") + words[i];
+            StateHasChanged();
+            try
+            {
+                await Task.Delay(40 + Random.Shared.Next(90), _cts.Token);
+            }
+            catch (TaskCanceledException)
+            {
+                return;
+            }
+        }
+    }
+
+    public void Dispose() => _cts.Cancel();
+}

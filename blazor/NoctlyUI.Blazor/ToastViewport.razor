@@ -1,0 +1,24 @@
+@namespace NoctlyUI.Blazor
+@inject ToastService Toasts
+@implements IDisposable
+
+<div class="fixed bottom-5 right-5 z-50 flex flex-col gap-2" role="status" aria-live="polite" aria-atomic="false">
+    @foreach (var toast in Toasts.Toasts)
+    {
+        <Toast @key="toast.Id" Title="@toast.Title" Meta="@toast.Meta" OnDismiss="() => Toasts.Dismiss(toast.Id)" />
+    }
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        Toasts.OnChange += HandleChange;
+    }
+
+    private void HandleChange() => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        Toasts.OnChange -= HandleChange;
+    }
+}

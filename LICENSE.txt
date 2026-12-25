@@ -1,0 +1,8 @@
+Noctly UI — Free Tier
+Copyright (c) 2026 Noctly UI
+
+Free for personal and commercial projects, unlimited number of projects and
+developers. Redistribution or resale of the kit itself — as a competing UI
+kit, template, or theme — is not permitted.
+
+No warranty of any kind is provided. Use at your own risk.

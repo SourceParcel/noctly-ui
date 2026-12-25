@@ -1,0 +1,26 @@
+@namespace NoctlyUI.Blazor
+
+<div class="toast-enter w-80 overflow-hidden rounded-xl border border-edge bg-raised shadow-2xl shadow-black/50">
+    <div class="flex items-start gap-3 p-4">
+        <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ok/15">
+            <IconCheck Class="h-4 w-4 text-ok" />
+        </span>
+        <div class="min-w-0 flex-1">
+            <p class="text-sm font-semibold">@Title</p>
+            @if (!string.IsNullOrEmpty(Meta))
+            {
+                <p class="mt-0.5 font-mono text-[11px] text-dim">@Meta</p>
+            }
+        </div>
+        <button @onclick="OnDismiss" class="text-dim transition hover:text-ink" aria-label="Dismiss">
+            <IconX Class="h-4 w-4" />
+        </button>
+    </div>
+    <div class="toast-bar h-0.5 bg-gradient-to-r from-violet to-cyan"></div>
+</div>
+
+@code {
+    [Parameter] public string Title { get; set; } = "Generation complete";
+    [Parameter] public string? Meta { get; set; } = "1,842 tokens · 3.1s · smart-model";
+    [Parameter] public EventCallback OnDismiss { get; set; }
+}

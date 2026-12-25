@@ -1,0 +1,24 @@
+@namespace NoctlyUI.Blazor
+
+<div class="mx-auto max-w-2xl rounded-2xl border border-edge bg-panel p-6">
+    <div class="flex items-start gap-3">
+        <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet to-cyan opacity-70">
+            <IconSparkles Class="h-4 w-4 text-base" />
+        </span>
+        <div class="w-full max-w-md">
+            <div class="mb-3 flex h-9 w-24 items-center justify-center gap-1.5 rounded-2xl rounded-tl-sm bg-raised">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <div class="space-y-2.5">
+                <div class="shimmer h-3.5 w-full rounded"></div>
+                <div class="shimmer h-3.5 w-[92%] rounded"></div>
+                <div class="shimmer h-3.5 w-[74%] rounded"></div>
+            </div>
+            <p class="mt-3 font-mono text-[11px] text-dim">@Meta</p>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Meta { get; set; } = "model is thinking · 2.4s";
+}

@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noctly UI — Free Tier · 10 AI-native components</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        base:   '#0A0B10',
+        panel:  '#12141C',
+        raised: '#191C27',
+        edge:   '#262A38',
+        ink:    '#E7E9F0',
+        dim:    '#8A90A6',
+        violet: '#8B5CF6',
+        cyan:   '#22D3EE',
+        ok:     '#34D399',
+        warn:   '#FBBF24',
+        bad:    '#F87171',
+      },
+      fontFamily: {
+        display: ['"Space Grotesk"', 'sans-serif'],
+        sans:    ['Inter', 'sans-serif'],
+        mono:    ['"JetBrains Mono"', 'monospace'],
+      },
+      boxShadow: {
+        'glow-violet': '0 0 0 3px rgba(139,92,246,0.15), 0 0 20px -4px rgba(139,92,246,0.45)',
+        'glow-cyan':   '0 0 0 3px rgba(34,211,238,0.15), 0 0 20px -4px rgba(34,211,238,0.45)',
+        'glow-badge':  '0 0 18px -2px rgba(139,92,246,0.55)',
+        'glow-violet-sm': '0 0 0 1px rgba(139,92,246,0.35), 0 0 10px -2px rgba(139,92,246,0.5)',
+      },
+    }
+  }
+}
+</script>
+<style>
+  /* ---------- kit-level primitives ---------- */
+  .grad-text {
+    background: linear-gradient(90deg, #8B5CF6, #22D3EE);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .grad-border { position: relative; }
+  .grad-border::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+    background: linear-gradient(120deg, rgba(139,92,246,.6), rgba(34,211,238,.4), rgba(139,92,246,.15));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* 01 · hero animated gradient */
+  @keyframes drift {
+    0%   { transform: translate(-8%, -4%) scale(1); }
+    50%  { transform: translate(6%, 8%) scale(1.15); }
+    100% { transform: translate(-8%, -4%) scale(1); }
+  }
+  @keyframes drift2 {
+    0%   { transform: translate(10%, 6%) scale(1.1); }
+    50%  { transform: translate(-6%, -8%) scale(0.95); }
+    100% { transform: translate(10%, 6%) scale(1.1); }
+  }
+  .blob-a, .blob-b { position:absolute; border-radius:50%; filter:blur(90px); opacity:.55; will-change:transform; }
+  .blob-a { width:520px; height:520px; background:#8B5CF6; top:-160px; left:-80px; animation:drift 14s ease-in-out infinite; }
+  .blob-b { width:460px; height:460px; background:#22D3EE; bottom:-180px; right:-60px; opacity:.35; animation:drift2 18s ease-in-out infinite; }
+  .noise::after {
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.35; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+
+  /* 03 · streaming cursor */
+  @keyframes blink { 0%,49% {opacity:1} 50%,100% {opacity:0} }
+  .cursor { display:inline-block; width:.55em; height:1.1em; background:#22D3EE; vertical-align:-0.15em; margin-left:2px; animation:blink 1s step-end infinite; border-radius:1px; }
+
+  /* 03b · pure-CSS typewriter */
+  @keyframes typing { from { width:0 } to { width:100% } }
+  .css-typewriter {
+    display:inline-block; overflow:hidden; white-space:nowrap; max-width:100%;
+    animation: typing 3.2s steps(42, end) infinite alternate;
+  }
+
+  /* 06 · skeleton shimmer + thinking dots */
+  @keyframes shimmer { 0% { background-position:-400px 0 } 100% { background-position:400px 0 } }
+  .shimmer {
+    background:linear-gradient(90deg, #191C27 25%, #232736 50%, #191C27 75%);
+    background-size:800px 100%; animation:shimmer 1.6s linear infinite;
+  }
+  @keyframes bounce-dot { 0%,80%,100% { transform:translateY(0); opacity:.4 } 40% { transform:translateY(-5px); opacity:1 } }
+  .dot { width:6px; height:6px; border-radius:9999px; background:#8B5CF6; animation:bounce-dot 1.2s ease-in-out infinite; }
+  .dot:nth-child(2){ animation-delay:.15s; background:#6D7CF0 }
+  .dot:nth-child(3){ animation-delay:.3s; background:#22D3EE }
+
+  /* 09 · status pulse */
+  @keyframes ping-soft { 0% { transform:scale(1); opacity:.7 } 100% { transform:scale(2.6); opacity:0 } }
+  .pulse-ring { position:absolute; inset:0; border-radius:9999px; background:#34D399; animation:ping-soft 1.8s cubic-bezier(0,0,.2,1) infinite; }
+
+  /* 10 · toast */
+  @keyframes toast-in { from { transform:translateY(16px); opacity:0 } to { transform:translateY(0); opacity:1 } }
+  @keyframes toast-bar { from { width:100% } to { width:0 } }
+  .toast-enter { animation:toast-in .25s cubic-bezier(.2,.8,.3,1) both; }
+  .toast-bar { animation:toast-bar 4s linear forwards; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blob-a, .blob-b, .css-typewriter, .shimmer, .dot, .pulse-ring { animation:none !important; }
+  }
+
+  /* ---------- kit scrollbars ---------- */
+  * { scrollbar-width: thin; scrollbar-color: #2E3344 transparent; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: #2E3344; border-radius: 9999px;
+    border: 2px solid transparent; background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #454C63; background-clip: padding-box; border: 2px solid transparent; }
+  ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+  ::-webkit-scrollbar-corner { background: transparent; }
+
+  html { scroll-behavior:smooth }
+  ::selection { background:rgba(139,92,246,.4) }
+</style>
+</head>
+<body class="bg-base text-ink font-sans antialiased">
+
+<!-- ════════════════════════════════════════════════════════════
+     08 · NAVBAR with Beta badge
+════════════════════════════════════════════════════════════ -->
+<header class="sticky top-0 z-40 border-b border-edge/70 bg-base/80 backdrop-blur-md">
+  <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+    <a href="#" class="flex items-center gap-2.5">
+      <span class="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-violet to-cyan">
+        <i data-lucide="sparkles" class="h-4 w-4 text-base"></i>
+      </span>
+      <span class="font-display text-lg font-semibold tracking-tight">Noctly&nbsp;UI</span>
+      <span class="rounded-full border border-violet/40 bg-violet/10 px-2 py-0.5 font-mono text-[11px] font-medium text-violet">BETA</span>
+    </a>
+    <div class="hidden items-center gap-7 text-sm text-dim md:flex">
+      <a href="#c-hero" class="transition hover:text-ink">Components</a>
+      <a href="#c-pricing" class="transition hover:text-ink">Pricing</a>
+      <a href="#" class="transition hover:text-ink">Docs</a>
+      <a href="#" class="transition hover:text-ink">Changelog</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="#" class="hidden text-sm text-dim transition hover:text-ink sm:block">Sign in</a>
+      <a href="#" class="rounded-lg bg-gradient-to-r from-violet to-cyan px-4 py-2 text-sm font-semibold text-base transition hover:opacity-90">Get started</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ════════════════════════════════════════════════════════════
+     01 · HERO — animated gradient + prompt input as CTA
+════════════════════════════════════════════════════════════ -->
+<section id="c-hero" class="noise relative overflow-hidden border-b border-edge/70">
+  <div class="blob-a"></div>
+  <div class="blob-b"></div>
+  <div class="relative mx-auto max-w-6xl px-5 py-24 text-center md:py-32">
+    <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-edge bg-panel/70 px-3.5 py-1.5 font-mono text-xs text-dim">
+      <span class="relative flex h-2 w-2"><span class="pulse-ring"></span><span class="relative h-2 w-2 rounded-full bg-ok"></span></span>
+      10 free components · dark-first · free for any project
+    </p>
+    <h1 class="mx-auto max-w-3xl font-display text-4xl font-bold leading-[1.08] tracking-tight md:text-6xl">
+      Ship your AI product<br>with <span class="grad-text">AI-native UI</span>
+    </h1>
+    <p class="mx-auto mt-5 max-w-xl text-base text-dim md:text-lg">
+      Streaming text, token counters, model pickers, rate-limit states.
+      Components built for how AI products actually work — not a generic SaaS kit with a sparkle icon glued on.
+    </p>
+
+    <!-- prompt input as CTA -->
+    <div class="grad-border mx-auto mt-10 max-w-xl rounded-2xl bg-panel/90 p-2 text-left shadow-2xl shadow-violet/10">
+      <div class="flex items-end gap-2">
+        <textarea id="hero-prompt" rows="1" maxlength="500" placeholder="Try it: describe the AI app you're building…"
+          aria-label="Describe the AI app you're building"
+          class="max-h-40 min-h-[48px] w-full resize-none bg-transparent px-3 py-3 text-sm text-ink placeholder-dim/70 outline-none"></textarea>
+        <button onclick="heroSend()" class="mb-1 mr-1 grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet to-cyan text-base transition hover:opacity-90" aria-label="Send">
+          <i data-lucide="arrow-up" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <div class="flex items-center justify-between border-t border-edge/70 px-3 py-2">
+        <span class="flex items-center gap-1.5 font-mono text-[11px] text-dim">
+          <i data-lucide="zap" class="h-3 w-3 text-cyan"></i> fast · smart · your model
+        </span>
+        <span class="font-mono text-[11px] text-dim"><span id="hero-count">0</span>/500</span>
+      </div>
+    </div>
+    <p id="hero-echo" class="mx-auto mt-4 hidden max-w-xl font-mono text-xs text-cyan"></p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+     05 · TRUST BADGES
+════════════════════════════════════════════════════════════ -->
+<section class="border-b border-edge/70 bg-panel/40">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-3 px-5 py-8">
+    <span class="mr-2 font-mono text-xs uppercase tracking-widest text-dim">Powered by</span>
+    <span class="flex items-center gap-2 rounded-full border border-edge bg-panel px-4 py-2 text-sm text-ink/90 transition hover:border-violet/50">
+      <i data-lucide="brain-circuit" class="h-4 w-4 text-violet"></i> Fast model
+    </span>
+    <span class="flex items-center gap-2 rounded-full border border-edge bg-panel px-4 py-2 text-sm text-ink/90 transition hover:border-violet/50">
+      <i data-lucide="sparkles" class="h-4 w-4 text-cyan"></i> Smart model
+    </span>
+    <span class="flex items-center gap-2 rounded-full border border-edge bg-panel px-4 py-2 text-sm text-ink/90 transition hover:border-violet/50">
+      <i data-lucide="cpu" class="h-4 w-4 text-ok"></i> Open model
+    </span>
+    <span class="flex items-center gap-2 rounded-full border border-dashed border-edge px-4 py-2 text-sm text-dim">
+      <i data-lucide="server" class="h-4 w-4"></i> Your own model
+    </span>
+  </div>
+</section>
+
+<main class="mx-auto max-w-6xl space-y-20 px-5 py-20">
+
+  <!-- ══════════════════════════════════════════════════════════
+       02 · CHAT BUBBLES user / assistant
+  ══════════════════════════════════════════════════════════ -->
+  <section id="c-chat">
+    <div class="mb-6 flex items-baseline gap-3">
+      <span class="font-mono text-sm text-[#A78BFA]">02</span>
+      <h2 class="font-display text-2xl font-semibold tracking-tight">Chat bubbles</h2>
+      <span class="text-sm text-dim">user / assistant pair with avatars</span>
+    </div>
+    <div class="mx-auto max-w-2xl space-y-5 rounded-2xl border border-edge bg-panel p-6">
+      <!-- user -->
+      <div class="flex items-start justify-end gap-3">
+        <div class="max-w-[80%]">
+          <div class="rounded-2xl rounded-tr-sm bg-raised px-4 py-3 text-sm leading-relaxed">
+            Explain what a context window is, in one paragraph.
+          </div>
+          <p class="mt-1.5 text-right font-mono text-[11px] text-dim">you · 14:02</p>
+        </div>
+        <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-raised font-mono text-xs font-semibold text-cyan ring-1 ring-edge">JL</span>
+      </div>
+      <!-- assistant -->
+      <div class="flex items-start gap-3">
+        <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet to-cyan ring-1 ring-violet/30">
+          <i data-lucide="sparkles" class="h-4 w-4 text-base"></i>
+        </span>
+        <div class="max-w-[80%]">
+          <div class="grad-border rounded-2xl rounded-tl-sm bg-panel px-4 py-3 text-sm leading-relaxed text-ink/90">
+            A context window is the amount of text a model can "see" at once — your prompt, the conversation so far, and any documents you attach. Everything outside it is invisible to the model, which is why long chats eventually forget early details.
+          </div>
+          <div class="mt-1.5 flex items-center gap-3 font-mono text-[11px] text-dim">
+            <span>smart-model · 14:02</span>
+            <span class="text-edge">·</span>
+            <span>184 tokens</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       03 · STREAMING TEXT with blinking cursor
+  ══════════════════════════════════════════════════════════ -->
+  <section id="c-stream">
+    <div class="mb-6 flex items-baseline gap-3">
+      <span class="font-mono text-sm text-[#A78BFA]">03</span>
+      <h2 class="font-display text-2xl font-semibold tracking-tight">Streaming text</h2>
+      <span class="text-sm text-dim">JS token stream + pure-CSS fallback</span>
+    </div>
+    <div class="grid gap-5 md:grid-cols-2">
+      <!-- JS version -->
+      <div class="rounded-2xl border border-edge bg-panel p-6">
+        <div class="mb-4 flex items-center justify-between">
+          <span class="font-mono text-xs uppercase tracking-widest text-dim">JS · token-by-token</span>
+          <button onclick="restartStream()" class="flex items-center gap-1.5 rounded-lg border border-edge px-3 py-1.5 text-xs text-dim transition hover:border-violet/50 hover:text-ink">
+            <i data-lucide="rotate-cw" class="h-3 w-3"></i> Replay
+          </button>
+        </div>
+        <p class="min-h-[96px] text-sm leading-relaxed text-ink/90"><span id="stream-target"></span><span class="cursor" id="stream-cursor"></span></p>
+      </div>
+      <!-- CSS version -->
+      <div class="rounded-2xl border border-edge bg-panel p-6">
+        <div class="mb-4"><span class="font-mono text-xs uppercase tracking-widest text-dim">CSS-only · steps() typewriter</span></div>
+        <p class="min-h-[96px] font-mono text-sm text-cyan">
+          <span class="css-typewriter">Generating response… analyzing 12,480 tokens</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       04 · PROMPT INPUT — autogrow + counter
+  ══════════════════════════════════════════════════════════ -->
+  <section id="c-input">
+    <div class="mb-6 flex items-baseline gap-3">
+      <span class="font-mono text-sm text-[#A78BFA]">04</span>
+      <h2 class="font-display text-2xl font-semibold tracking-tight">Prompt input</h2>
+      <span class="text-sm text-dim">auto-grow textarea · char counter · send</span>
+    </div>
+    <div class="mx-auto max-w-2xl rounded-2xl border border-edge bg-panel p-2 transition focus-within:border-violet/50 focus-within:shadow-glow-violet">
+      <textarea id="main-prompt" rows="1" maxlength="2000" placeholder="Message the model… (Shift+Enter for a new line)"
+        aria-label="Message the model"
+        class="max-h-48 min-h-[52px] w-full resize-none bg-transparent px-4 py-3.5 text-sm text-ink placeholder-dim/70 outline-none"></textarea>
+      <div class="flex items-center justify-between px-2 pb-1">
+        <div class="flex items-center gap-1">
+          <button class="grid h-8 w-8 place-items-center rounded-lg text-dim transition hover:bg-raised hover:text-ink" aria-label="Attach file">
+            <i data-lucide="paperclip" class="h-4 w-4"></i>
+          </button>
+          <button class="grid h-8 w-8 place-items-center rounded-lg text-dim transition hover:bg-raised hover:text-ink" aria-label="Voice input">
+            <i data-lucide="mic" class="h-4 w-4"></i>
+          </button>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="font-mono text-xs text-dim"><span id="main-count" class="text-ink/80">0</span> / 2000</span>
+          <button id="main-send" disabled onclick="mainSend()"
+            class="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet to-cyan px-4 py-2 text-sm font-semibold text-base transition enabled:hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-30">
+            Send <i data-lucide="arrow-up" class="h-3.5 w-3.5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       06 · SKELETON "model is thinking"
+  ══════════════════════════════════════════════════════════ -->
+  <section id="c-skeleton">
+    <div class="mb-6 flex items-baseline gap-3">
+      <span class="font-mono text-sm text-[#A78BFA]">06</span>
+      <h2 class="font-display text-2xl font-semibold tracking-tight">Thinking skeleton</h2>
+      <span class="text-sm text-dim">typing dots + shimmer lines</span>
+    </div>
+    <div class="mx-auto max-w-2xl rounded-2xl border border-edge bg-panel p-6">
+      <div class="flex items-start gap-3">
+        <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet to-cyan opacity-70">
+          <i data-lucide="sparkles" class="h-4 w-4 text-base"></i>
+        </span>
+        <div class="w-full max-w-md">
+          <div class="mb-3 flex h-9 w-24 items-center justify-center gap-1.5 rounded-2xl rounded-tl-sm bg-raised">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <div class="space-y-2.5">
+            <div class="shimmer h-3.5 w-full rounded"></div>
+            <div class="shimmer h-3.5 w-[92%] rounded"></div>
+            <div class="shimmer h-3.5 w-[74%] rounded"></div>
+          </div>
+          <p class="mt-3 font-mono text-[11px] text-dim">model is thinking · 2.4s</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       07 · PRICING CARD with tokens / credits
+  ══════════════════════════════════════════════════════════ -->
+  <section id="c-pricing">
+    <div class="mb-6 flex items-baseline gap-3">
+      <span class="font-mono text-sm text-[#A78BFA]">07</span>
+      <h2 class="font-display text-2xl font-semibold tracking-tight">Pricing card</h2>
+      <span class="text-sm text-dim">token-based plan</span>
+    </div>
+    <div class="grad-border mx-auto max-w-sm rounded-2xl bg-panel p-7">
+      <div class="mb-1 flex items-center justify-between">
+        <h3 class="font-display text-lg font-semibold">Builder</h3>
+        <span class="rounded-full bg-violet/15 px-2.5 py-1 font-mono text-[11px] font-medium text-violet">POPULAR</span>
+      </div>
+      <p class="text-sm text-dim">For shipping your first AI product</p>
+      <p class="mt-5 flex items-baseline gap-1">
+        <span class="font-display text-4xl font-bold tracking-tight">$29</span>
+        <span class="text-sm text-dim">/month</span>
+      </p>
+      <div class="mt-5 rounded-xl bg-raised p-4">
+        <div class="flex items-center justify-between font-mono text-xs">
+          <span class="text-dim">Monthly credits</span>
+          <span class="text-cyan">2,000,000 tokens</span>
+        </div>
+        <div class="mt-2.5 h-1.5 overflow-hidden rounded-full bg-edge">
+          <div class="h-full w-[62%] rounded-full bg-gradient-to-r from-violet to-cyan"></div>
+        </div>
+        <p class="mt-2 font-mono text-[11px] text-dim">1.24M used · resets in 11 days</p>
+      </div>
+      <ul class="mt-5 space-y-2.5 text-sm text-ink/90">
+        <li class="flex items-center gap-2.5"><i data-lucide="check" class="h-4 w-4 text-ok"></i> All models, fast and smart</li>
+        <li class="flex items-center gap-2.5"><i data-lucide="check" class="h-4 w-4 text-ok"></i> Overage at $0.90 / 100K tokens</li>
+        <li class="flex items-center gap-2.5"><i data-lucide="check" class="h-4 w-4 text-ok"></i> 3 API keys · 2 seats</li>
+        <li class="flex items-center gap-2.5"><i data-lucide="check" class="h-4 w-4 text-ok"></i> Email support</li>
+      </ul>
+      <button class="mt-6 w-full rounded-xl bg-gradient-to-r from-violet to-cyan py-3 text-sm font-semibold text-base transition hover:opacity-90 hover:shadow-glow-violet">Start 7-day trial</button>
+      <p class="mt-3 text-center font-mono text-[11px] text-dim">No card required</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       10 · TOAST "Generation complete"
+  ══════════════════════════════════════════════════════════ -->
+  <section id="c-toast">
+    <div class="mb-6 flex items-baseline gap-3">
+      <span class="font-mono text-sm text-[#A78BFA]">10</span>
+      <h2 class="font-display text-2xl font-semibold tracking-tight">Toast</h2>
+      <span class="text-sm text-dim">generation complete · auto-dismiss</span>
+    </div>
+    <div class="rounded-2xl border border-edge bg-panel p-8 text-center">
+      <button onclick="showToast()" class="rounded-xl border border-edge bg-raised px-5 py-2.5 text-sm font-medium transition hover:border-violet/50">
+        Simulate generation
+      </button>
+      <p class="mt-3 font-mono text-xs text-dim">toast appears bottom-right, dismisses in 4s</p>
+    </div>
+  </section>
+</main>
+
+<!-- ════════════════════════════════════════════════════════════
+     09 · FOOTER with API status block
+════════════════════════════════════════════════════════════ -->
+<footer class="border-t border-edge/70 bg-panel/40">
+  <div class="mx-auto max-w-6xl px-5 py-14">
+    <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-violet to-cyan">
+            <i data-lucide="sparkles" class="h-3.5 w-3.5 text-base"></i>
+          </span>
+          <span class="font-display font-semibold">Noctly UI</span>
+        </div>
+        <p class="mt-3 max-w-xs text-sm text-dim">AI-native components for products that stream, count tokens and hit rate limits.</p>
+      </div>
+      <div>
+        <p class="mb-3 font-mono text-xs uppercase tracking-widest text-dim">Product</p>
+        <ul class="space-y-2 text-sm text-ink/80">
+          <li><a href="#" class="transition hover:text-ink">Components</a></li>
+          <li><a href="#" class="transition hover:text-ink">Pro kit</a></li>
+          <li><a href="#" class="transition hover:text-ink">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="mb-3 font-mono text-xs uppercase tracking-widest text-dim">Resources</p>
+        <ul class="space-y-2 text-sm text-ink/80">
+          <li><a href="#" class="transition hover:text-ink">Docs</a></li>
+          <li><a href="#" class="transition hover:text-ink">License</a></li>
+        </ul>
+      </div>
+      <!-- API status block -->
+      <div class="h-fit rounded-xl border border-edge bg-panel p-4">
+        <div class="flex items-center gap-2.5">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="pulse-ring"></span>
+            <span class="relative h-2.5 w-2.5 rounded-full bg-ok"></span>
+          </span>
+          <span class="text-sm font-medium">All systems operational</span>
+        </div>
+        <div class="mt-3 space-y-1.5 font-mono text-[11px] text-dim">
+          <div class="flex justify-between"><span>API latency</span><span class="text-ok">142 ms</span></div>
+          <div class="flex justify-between"><span>Uptime, 90 days</span><span class="text-ok">99.98%</span></div>
+        </div>
+        <a href="#" class="mt-3 inline-flex items-center gap-1 text-xs text-cyan transition hover:opacity-80">
+          status.example.com <i data-lucide="arrow-up-right" class="h-3 w-3"></i>
+        </a>
+      </div>
+    </div>
+    <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-edge/70 pt-6 font-mono text-xs text-dim sm:flex-row">
+      <span>© 2026 Noctly UI</span>
+      <span>Built with the kit itself</span>
+    </div>
+  </div>
+</footer>
+
+<!-- toast root -->
+<div id="toast-root" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<script>
+/* ---------- icons ---------- */
+lucide.createIcons();
+
+/* ---------- 01/04 · autogrow + counter ---------- */
+function bindPrompt(taId, countId, sendId, max) {
+  const ta = document.getElementById(taId);
+  const count = document.getElementById(countId);
+  const send = sendId ? document.getElementById(sendId) : null;
+  ta.addEventListener('input', () => {
+    ta.style.height = 'auto';
+    ta.style.height = Math.min(ta.scrollHeight, 192) + 'px';
+    const len = ta.value.length;
+    count.textContent = len;
+    count.classList.toggle('text-warn', len > max * 0.9);
+    if (send) send.disabled = len === 0;
+  });
+}
+bindPrompt('hero-prompt', 'hero-count', null, 500);
+bindPrompt('main-prompt', 'main-count', 'main-send', 2000);
+
+function heroSend() {
+  const ta = document.getElementById('hero-prompt');
+  if (!ta.value.trim()) return;
+  const echo = document.getElementById('hero-echo');
+  echo.textContent = '→ queued: "' + ta.value.trim().slice(0, 80) + '" · this is where your onboarding starts';
+  echo.classList.remove('hidden');
+  ta.value = ''; ta.style.height = 'auto';
+  document.getElementById('hero-count').textContent = '0';
+}
+function mainSend() {
+  showToast();
+  const ta = document.getElementById('main-prompt');
+  ta.value = ''; ta.style.height = 'auto';
+  document.getElementById('main-count').textContent = '0';
+  document.getElementById('main-send').disabled = true;
+}
+
+/* ---------- 03 · JS streaming ---------- */
+const STREAM_TEXT = "Streaming keeps users engaged during long generations. Render tokens as they arrive, keep the cursor blinking, and let people stop or regenerate at any point — perceived speed matters more than raw latency.";
+let streamTimer = null;
+function restartStream() {
+  clearTimeout(streamTimer);
+  const el = document.getElementById('stream-target');
+  el.textContent = '';
+  const words = STREAM_TEXT.split(' ');
+  let i = 0;
+  (function tick() {
+    if (i < words.length) {
+      el.textContent += (i ? ' ' : '') + words[i++];
+      streamTimer = setTimeout(tick, 40 + Math.random() * 90);
+    }
+  })();
+}
+restartStream();
+
+/* ---------- 10 · toast ---------- */
+function showToast() {
+  const root = document.getElementById('toast-root');
+  const t = document.createElement('div');
+  t.className = 'toast-enter w-80 overflow-hidden rounded-xl border border-edge bg-raised shadow-2xl shadow-black/50';
+  t.innerHTML = `
+    <div class="flex items-start gap-3 p-4">
+      <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ok/15">
+        <i data-lucide="check" class="h-4 w-4 text-ok"></i>
+      </span>
+      <div class="min-w-0 flex-1">
+        <p class="text-sm font-semibold">Generation complete</p>
+        <p class="mt-0.5 font-mono text-[11px] text-dim">1,842 tokens · 3.1s · smart-model</p>
+      </div>
+      <button class="text-dim transition hover:text-ink" onclick="this.closest('div.toast-enter').remove()" aria-label="Dismiss">
+        <i data-lucide="x" class="h-4 w-4"></i>
+      </button>
+    </div>
+    <div class="toast-bar h-0.5 bg-gradient-to-r from-violet to-cyan"></div>`;
+  root.appendChild(t);
+  lucide.createIcons();
+  setTimeout(() => t.remove(), 4200);
+}
+</script>
+</body>
+</html>

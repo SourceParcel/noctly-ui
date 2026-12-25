@@ -1,0 +1,64 @@
+@namespace NoctlyUI.Blazor
+
+<header class="sticky top-0 z-40 border-b border-edge/70 bg-base/80 backdrop-blur-md">
+    <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+        <a href="#" class="flex items-center gap-2.5">
+            <span class="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-violet to-cyan">
+                <IconSparkles Class="h-4 w-4 text-base" />
+            </span>
+            <span class="font-display text-lg font-semibold tracking-tight">@Brand</span>
+            @if (!string.IsNullOrEmpty(Badge))
+            {
+                <span class="@(Variant == BadgeVariant.Solid
+                    ? "rounded-full bg-gradient-to-r from-violet to-cyan px-2 py-0.5 font-mono text-[11px] font-semibold text-base shadow-glow-badge"
+                    : "rounded-full border border-violet/40 bg-violet/10 px-2 py-0.5 font-mono text-[11px] font-medium text-violet")">
+                    @Badge
+                </span>
+            }
+        </a>
+        <div class="hidden items-center gap-5 overflow-x-auto text-sm text-dim md:flex">
+            @foreach (var link in Links)
+            {
+                @if (link.OnClick is { } onClick)
+                {
+                    <button @onclick="() => onClick.InvokeAsync()" class="@(link.Active ? "shrink-0 text-ink" : "shrink-0 transition hover:text-ink")">
+                        @link.Label
+                    </button>
+                }
+                else
+                {
+                    <a href="@link.Href" class="@(link.Active ? "shrink-0 text-ink" : "shrink-0 transition hover:text-ink")">
+                        @link.Label
+                    </a>
+                }
+            }
+        </div>
+        <div class="flex items-center gap-3">
+            @if (RightSlot is not null)
+            {
+                @RightSlot
+            }
+            else
+            {
+                <a href="#" class="hidden text-sm text-dim transition hover:text-ink sm:block">Sign in</a>
+                <a href="#" class="rounded-lg bg-gradient-to-r from-violet to-cyan px-4 py-2 text-sm font-semibold text-base transition hover:opacity-90">Get started</a>
+            }
+        </div>
+    </nav>
+</header>
+
+@code {
+    [Parameter] public string Brand { get; set; } = "Noctly UI";
+    [Parameter] public string? Badge { get; set; } = "BETA";
+    [Parameter] public BadgeVariant Variant { get; set; } = BadgeVariant.Outline;
+    [Parameter] public IReadOnlyList<NavLinkItem> Links { get; set; } = DefaultLinks;
+    [Parameter] public RenderFragment? RightSlot { get; set; }
+
+    private static readonly IReadOnlyList<NavLinkItem> DefaultLinks = new[]
+    {
+        new NavLinkItem("Components", "#c-hero"),
+        new NavLinkItem("Pricing", "#c-pricing"),
+        new NavLinkItem("Docs"),
+        new NavLinkItem("Changelog"),
+    };
+}

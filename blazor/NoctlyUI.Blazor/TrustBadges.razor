@@ -1,0 +1,26 @@
+@namespace NoctlyUI.Blazor
+
+<section class="border-b border-edge/70 bg-panel/40">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-3 px-5 py-8">
+        <span class="mr-2 font-mono text-xs uppercase tracking-widest text-dim">Powered by</span>
+        <span class="flex items-center gap-2 rounded-full border border-edge bg-panel px-4 py-2 text-sm text-ink/90 transition hover:border-violet/50">
+            <IconBrainCircuit Class="h-4 w-4 text-violet" /> Fast model
+        </span>
+        <span class="flex items-center gap-2 rounded-full border border-edge bg-panel px-4 py-2 text-sm text-ink/90 transition hover:border-violet/50">
+            <IconSparkles Class="h-4 w-4 text-cyan" /> Smart model
+        </span>
+        <span class="flex items-center gap-2 rounded-full border border-edge bg-panel px-4 py-2 text-sm text-ink/90 transition hover:border-violet/50">
+            <IconCpu Class="h-4 w-4 text-ok" /> Open model
+        </span>
+        @if (!string.IsNullOrEmpty(OwnModelLabel))
+        {
+            <span class="flex items-center gap-2 rounded-full border border-dashed border-edge px-4 py-2 text-sm text-dim">
+                <IconServer Class="h-4 w-4" /> @OwnModelLabel
+            </span>
+        }
+    </div>
+</section>
+
+@code {
+    [Parameter] public string OwnModelLabel { get; set; } = "Your own model";
+}

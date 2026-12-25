@@ -1,0 +1,43 @@
+@namespace NoctlyUI.Blazor
+
+<footer class="border-t border-edge/70 bg-panel/40">
+    <div class="mx-auto max-w-6xl px-5 py-14">
+        <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+            <div>
+                <div class="flex items-center gap-2.5">
+                    <span class="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-violet to-cyan">
+                        <IconSparkles Class="h-3.5 w-3.5 text-base" />
+                    </span>
+                    <span class="font-display font-semibold">@Brand</span>
+                </div>
+                <p class="mt-3 max-w-xs text-sm text-dim">
+                    AI-native components for products that stream, count tokens and hit rate limits.
+                </p>
+            </div>
+            <div>
+                <p class="mb-3 font-mono text-xs uppercase tracking-widest text-dim">Product</p>
+                <ul class="space-y-2 text-sm text-ink/80">
+                    <li><a href="#" class="transition hover:text-ink">Components</a></li>
+                    <li><a href="#" class="transition hover:text-ink">Pro kit</a></li>
+                    <li><a href="#" class="transition hover:text-ink">Changelog</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="mb-3 font-mono text-xs uppercase tracking-widest text-dim">Resources</p>
+                <ul class="space-y-2 text-sm text-ink/80">
+                    <li><a href="#" class="transition hover:text-ink">Docs</a></li>
+                    <li><a href="#" class="transition hover:text-ink">License</a></li>
+                </ul>
+            </div>
+            <ApiStatusCard />
+        </div>
+        <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-edge/70 pt-6 font-mono text-xs text-dim sm:flex-row">
+            <span>© 2026 @Brand</span>
+            <span>Built with the kit itself</span>
+        </div>
+    </div>
+</footer>
+
+@code {
+    [Parameter] public string Brand { get; set; } = "Noctly UI";
+}

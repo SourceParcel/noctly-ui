@@ -1,0 +1,26 @@
+@namespace NoctlyUI.Blazor
+
+<div class="grid gap-5 md:grid-cols-2">
+    <div class="rounded-2xl border border-edge bg-panel p-6">
+        <div class="mb-4 flex items-center justify-between">
+            <span class="font-mono text-xs uppercase tracking-widest text-dim">JS · token-by-token</span>
+            <button @onclick="Replay" class="flex items-center gap-1.5 rounded-lg border border-edge px-3 py-1.5 text-xs text-dim transition hover:border-violet/50 hover:text-ink">
+                <IconRotateCw Class="h-3 w-3" /> Replay
+            </button>
+        </div>
+        <StreamedParagraph @key="_run" />
+    </div>
+    <div class="rounded-2xl border border-edge bg-panel p-6">
+        <div class="mb-4">
+            <span class="font-mono text-xs uppercase tracking-widest text-dim">CSS-only · steps() typewriter</span>
+        </div>
+        <p class="min-h-[96px] font-mono text-sm text-cyan">
+            <span class="css-typewriter">Generating response… analyzing 12,480 tokens</span>
+        </p>
+    </div>
+</div>
+
+@code {
+    private int _run = 0;
+    private void Replay() => _run++;
+}

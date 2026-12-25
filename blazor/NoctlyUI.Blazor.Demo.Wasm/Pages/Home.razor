@@ -1,0 +1,60 @@
+@page "/"
+@using NoctlyUI.Blazor
+@inject ToastService Toasts
+
+<PageTitle>Noctly UI — Blazor Demo (WASM)</PageTitle>
+
+<Navbar />
+
+<Hero OnSubmit="@(_ => Task.CompletedTask)" />
+
+<TrustBadges />
+
+<main class="mx-auto max-w-6xl space-y-20 px-5 py-20">
+    <section id="c-chat">
+        <SectionHeader Num="02" Title="Chat bubbles" Note="user / assistant pair with avatars" />
+        <ChatBubbles />
+    </section>
+
+    <section id="c-stream">
+        <SectionHeader Num="03" Title="Streaming text" Note="C# async stream + pure-CSS fallback" />
+        <StreamingText />
+    </section>
+
+    <section id="c-input">
+        <SectionHeader Num="04" Title="Prompt input" Note="auto-grow textarea · char counter · send" />
+        <PromptInput OnSend="FireToast" />
+    </section>
+
+    <section id="c-skeleton">
+        <SectionHeader Num="06" Title="Thinking skeleton" Note="typing dots + shimmer lines" />
+        <ThinkingSkeleton />
+    </section>
+
+    <section id="c-pricing">
+        <SectionHeader Num="07" Title="Pricing card" Note="token-based plan" />
+        <PricingCard />
+    </section>
+
+    <section id="c-toast">
+        <SectionHeader Num="10" Title="Toast" Note="generation complete · auto-dismiss" />
+        <div class="rounded-2xl border border-edge bg-panel p-8 text-center">
+            <button @onclick="@(() => FireToast(""))" class="rounded-xl border border-edge bg-raised px-5 py-2.5 text-sm font-medium transition hover:border-violet/50">
+                Simulate generation
+            </button>
+            <p class="mt-3 font-mono text-xs text-dim">toast appears bottom-right, dismisses in 4s</p>
+        </div>
+    </section>
+</main>
+
+<Footer />
+
+<ToastViewport />
+
+@code {
+    private Task FireToast(string _)
+    {
+        Toasts.Push("Generation complete", "1,842 tokens · 3.1s · smart-model");
+        return Task.CompletedTask;
+    }
+}

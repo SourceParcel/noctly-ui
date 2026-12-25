@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>NoctlyUI.Blazor</PackageId>
+    <Version>1.0.3</Version>
+    <Authors>Noctly UI</Authors>
+    <Description>AI-native Blazor components: streaming, token counters, prompt inputs, rate-limit states.</Description>
+    <PackageTags>blazor;components;ui;ai;llm;tailwind</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
+  </PropertyGroup>
+
+  <!--
+    Package output: plain asset file names (newer SDKs add a hash the .NET 8 SDK does not
+    understand), and no local build paths or commit ids inside the package.
+  -->
+  <PropertyGroup>
+    <StaticWebAssetsFingerprintContent>false</StaticWebAssetsFingerprintContent>
+    <PathMap>$(MSBuildProjectDirectory)=/_/NoctlyUI.Blazor</PathMap>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="LICENSE.txt" Pack="true" PackagePath="/" />
+    <None Include="THIRD_PARTY_NOTICES.txt" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="8.0.28" />
+  </ItemGroup>
+
+  <!--
+    Compiles wwwroot/css/input.css with the standalone Tailwind CLI (no Node.js
+    required). Download the binary for your OS once from
+    https://github.com/tailwindlabs/tailwindcss/releases/latest, rename it to
+    `tailwindcss` (or `tailwindcss.exe` on Windows), and place it in tools/.
+    If the binary isn't present, this target is skipped — the build still
+    succeeds, it just won't refresh the compiled CSS.
+  -->
+  <Target Name="BuildTailwindCss" BeforeTargets="Build;Publish"
+          Condition="Exists('$(MSBuildProjectDirectory)/tools/tailwindcss') Or Exists('$(MSBuildProjectDirectory)/tools/tailwindcss.exe')">
+    <PropertyGroup>
+      <_TailwindCli Condition="Exists('$(MSBuildProjectDirectory)/tools/tailwindcss.exe')">$(MSBuildProjectDirectory)/tools/tailwindcss.exe</_TailwindCli>
+      <_TailwindCli Condition="'$(_TailwindCli)' == ''">$(MSBuildProjectDirectory)/tools/tailwindcss</_TailwindCli>
+    </PropertyGroup>
+    <Exec Command="&quot;$(_TailwindCli)&quot; -i &quot;$(MSBuildProjectDirectory)/wwwroot/css/input.css&quot; -o &quot;$(MSBuildProjectDirectory)/wwwroot/css/noctly-ui.css&quot; --minify" />
+  </Target>
+
+</Project>

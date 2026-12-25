@@ -1,0 +1,51 @@
+@namespace NoctlyUI.Blazor
+
+<div class="grad-border mx-auto max-w-sm rounded-2xl bg-panel p-7">
+    <div class="mb-1 flex items-center justify-between">
+        <h3 class="font-display text-lg font-semibold">@Plan.Name</h3>
+        @if (!string.IsNullOrEmpty(Plan.Tag))
+        {
+            <span class="rounded-full bg-violet/15 px-2.5 py-1 font-mono text-[11px] font-medium text-violet">@Plan.Tag</span>
+        }
+    </div>
+    @if (!string.IsNullOrEmpty(Plan.Tagline))
+    {
+        <p class="text-sm text-dim">@Plan.Tagline</p>
+    }
+    <p class="mt-5 flex items-baseline gap-1">
+        <span class="font-display text-4xl font-bold tracking-tight">@Plan.Price</span>
+        <span class="text-sm text-dim">@Plan.Period</span>
+    </p>
+    @if (Plan.Credits is { } credits)
+    {
+        <div class="mt-5 rounded-xl bg-raised p-4">
+            <div class="flex items-center justify-between font-mono text-xs">
+                <span class="text-dim">@credits.Label</span>
+                <span class="text-cyan">@credits.Amount</span>
+            </div>
+            <div class="mt-2.5 h-1.5 overflow-hidden rounded-full bg-edge">
+                <div class="h-full rounded-full bg-gradient-to-r from-violet to-cyan" style="width:@(credits.UsedPct)%"></div>
+            </div>
+            <p class="mt-2 font-mono text-[11px] text-dim">@credits.Note</p>
+        </div>
+    }
+    <ul class="mt-5 space-y-2.5 text-sm text-ink/90">
+        @foreach (var feature in Plan.Features)
+        {
+            <li class="flex items-center gap-2.5">
+                <IconCheck Class="h-4 w-4 shrink-0 text-ok" /> @feature
+            </li>
+        }
+    </ul>
+    <button class="mt-6 w-full rounded-xl bg-gradient-to-r from-violet to-cyan py-3 text-sm font-semibold text-base transition hover:opacity-90 hover:shadow-glow-violet">
+        @Plan.Cta
+    </button>
+    @if (!string.IsNullOrEmpty(Plan.Footnote))
+    {
+        <p class="mt-3 text-center font-mono text-[11px] text-dim">@Plan.Footnote</p>
+    }
+</div>
+
+@code {
+    [Parameter] public PricingPlan Plan { get; set; } = PricingPlan.Default;
+}

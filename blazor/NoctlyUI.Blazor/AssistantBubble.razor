@@ -1,0 +1,16 @@
+@namespace NoctlyUI.Blazor
+
+<div class="flex items-start gap-3">
+    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet to-cyan ring-1 ring-violet/30">
+        <IconSparkles Class="h-4 w-4 text-base" />
+    </span>
+    <div class="max-w-[80%]">
+        <div class="grad-border rounded-2xl rounded-tl-sm bg-panel px-4 py-3 text-sm leading-relaxed text-ink/90">@ChildContent</div>
+        <div class="mt-1.5 font-mono text-[11px] text-dim">@Meta</div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string Meta { get; set; } = "assistant";
+}

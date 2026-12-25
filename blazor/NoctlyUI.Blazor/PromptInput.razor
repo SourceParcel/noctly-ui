@@ -1,0 +1,59 @@
+@namespace NoctlyUI.Blazor
+
+<div class="mx-auto max-w-2xl rounded-2xl border border-edge bg-panel p-2 transition focus-within:border-violet/50 focus-within:shadow-glow-violet">
+    <div class="grow-wrap max-h-48 min-h-[52px] w-full" data-replicated-value="@_value">
+        <textarea @bind="_value" @bind:event="oninput"
+                  @onkeydown="OnKeyDown"
+                  data-enter-submit
+                  maxlength="@MaxChars"
+                  placeholder="@Placeholder"
+                  aria-label="@Placeholder"
+                  class="w-full bg-transparent px-4 py-3.5 text-sm text-ink placeholder-dim/70 outline-none"></textarea>
+    </div>
+    <div class="flex items-center justify-between px-2 pb-1">
+        <div class="flex items-center gap-1">
+            <button class="grid h-8 w-8 place-items-center rounded-lg text-dim transition hover:bg-raised hover:text-ink" aria-label="Attach file">
+                <IconPaperclip Class="h-4 w-4" />
+            </button>
+            <button class="grid h-8 w-8 place-items-center rounded-lg text-dim transition hover:bg-raised hover:text-ink" aria-label="Voice input">
+                <IconMic Class="h-4 w-4" />
+            </button>
+        </div>
+        <div class="flex items-center gap-3">
+            <span class="font-mono text-xs text-dim">
+                <span class="@(NearLimit ? "text-warn" : "text-ink/80")">@_value.Length</span> / @MaxChars
+            </span>
+            <button disabled="@Empty" @onclick="Send"
+                    class="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet to-cyan px-4 py-2 text-sm font-semibold text-base transition enabled:hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-30">
+                Send <IconArrowUp Class="h-3.5 w-3.5" />
+            </button>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public int MaxChars { get; set; } = 2000;
+    [Parameter] public string Placeholder { get; set; } = "Message the model… (Shift+Enter for a new line)";
+    [Parameter] public EventCallback<string> OnSend { get; set; }
+
+    private string _value = "";
+
+    private bool Empty => string.IsNullOrWhiteSpace(_value);
+    private bool NearLimit => _value.Length > MaxChars * 0.9;
+
+    private async Task Send()
+    {
+        if (Empty) return;
+        var text = _value.Trim();
+        await OnSend.InvokeAsync(text);
+        _value = "";
+    }
+
+    private async Task OnKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter" && !e.ShiftKey)
+        {
+            await Send();
+        }
+    }
+}

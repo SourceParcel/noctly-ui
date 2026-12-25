@@ -1,0 +1,13 @@
+@namespace NoctlyUI.Blazor.Demo.Server.Components.Pages
+
+<div class="mb-6 flex items-baseline gap-3">
+    <span class="font-mono text-sm text-violet">@Num</span>
+    <h2 class="font-display text-2xl font-semibold tracking-tight">@Title</h2>
+    <span class="text-sm text-dim">@Note</span>
+</div>
+
+@code {
+    [Parameter] public string Num { get; set; } = "";
+    [Parameter] public string Title { get; set; } = "";
+    [Parameter] public string Note { get; set; } = "";
+}

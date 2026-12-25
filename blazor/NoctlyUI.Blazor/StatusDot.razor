@@ -1,0 +1,25 @@
+@namespace NoctlyUI.Blazor
+
+<span class="relative flex @Size">
+    @if (Tone == StatusTone.Ok)
+    {
+        <span class="pulse-ring"></span>
+    }
+    <span class="relative @Size rounded-full @BgClass"></span>
+</span>
+
+@code {
+    /// <summary>Semantic tone: <see cref="StatusTone.Ok"/> pulses, <see cref="StatusTone.Warn"/> and <see cref="StatusTone.Bad"/> stay solid.</summary>
+    [Parameter] public StatusTone Tone { get; set; } = StatusTone.Ok;
+
+    /// <summary>Tailwind size classes, e.g. "h-2 w-2".</summary>
+    [Parameter] public string Size { get; set; } = "h-2 w-2";
+
+    private string BgClass => Tone switch
+    {
+        StatusTone.Ok => "bg-ok",
+        StatusTone.Warn => "bg-warn",
+        StatusTone.Bad => "bg-bad",
+        _ => "bg-ok",
+    };
+}
