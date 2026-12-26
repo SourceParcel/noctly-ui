@@ -76,6 +76,10 @@ three pricing pages, onboarding, error states and landing sections. One-time pri
 You pay through [Polar](https://polar.sh) and then download the ZIP archives. If you have ordered here before, Polar
 first sends a sign-in code to your email.
 
+**Refunds:** you receive source code, which can't be returned, so the price is not refundable once you have
+downloaded it, except where the law or Polar's refund policy says otherwise. Not sure yet? Try the free
+edition first.
+
 ## License
 
 Free for personal and commercial projects, any number of projects and developers. You may not resell or
