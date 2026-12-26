@@ -37,24 +37,29 @@ Full source, easiest to customize, no NuGet source setup — same approach used 
 
 1. Reference `NoctlyUI.Blazor` using either option above
    (both Blazor Server and Blazor WebAssembly are supported — see the two demo hosts in this folder).
-2. **Register `ToastService`** in `Program.cs` (required for `<Toast>`/`<ToastViewport>`,
+2. **Add the namespace** to `_Imports.razor`:
+   ```razor
+   @using NoctlyUI.Blazor
+   ```
+   Without it the app still builds, with a warning, but the components render nothing.
+3. **Register `ToastService`** in `Program.cs` (required for `<Toast>`/`<ToastViewport>`,
    used by the Prompt input's send confirmation):
    ```csharp
    builder.Services.AddScoped<NoctlyUI.Blazor.ToastService>();
    ```
-3. Link the compiled stylesheet in your `App.razor` (or `index.html` for WASM):
+4. Link the compiled stylesheet in your `App.razor` (or `index.html` for WASM):
    ```html
    <link rel="stylesheet" href="_content/NoctlyUI.Blazor/css/noctly-ui.css" />
    ```
-4. **Remove Bootstrap.** The Blazor project template links it in the same file. Bootstrap has classes with the
-   same names (`border`, `px-4`, `gap-3`) and other values, and it overrides the kit. The `a` rule in the
-   template's `app.css` does the same to the links in `Navbar` and `Footer`.
-5. **Set the base classes** on `<body>` (or on an element around the components): some components take their
+5. **Remove Bootstrap.** The Blazor project template links it in the same file. Bootstrap has classes with the
+   same names (`border`, `px-4`, `gap-3`) and other values, and it overrides the kit. In the template's `app.css`
+   also remove the `html, body` and `a` rules: they override the kit's font and link colors.
+6. **Set the base classes** on `<body>` (or on an element around the components): some components take their
    text color from it.
    ```html
    <body class="bg-base font-sans text-ink antialiased">
    ```
-6. **Enable interactivity.** In .NET 8 Blazor Web Apps, pages render as static HTML by
+7. **Enable interactivity.** In .NET 8 Blazor Web Apps, pages render as static HTML by
    default — none of these components' `@bind`/`@onclick` will work unless the page (or
    the whole app) opts into an interactive render mode. The simplest is global, in `App.razor`:
    ```razor
@@ -62,7 +67,7 @@ Full source, easiest to customize, no NuGet source setup — same approach used 
    ```
    (or `InteractiveWebAssembly` / `InteractiveAuto` — see Microsoft's render-mode docs).
    This is easy to miss and produces no compile error — components just silently don't respond.
-7. Add the fonts (Space Grotesk, Inter, JetBrains Mono) via Google Fonts — see the demo
+8. Add the fonts (Space Grotesk, Inter, JetBrains Mono) via Google Fonts — see the demo
    hosts' `App.razor` / `index.html` for the exact `<link>` tags.
 
 ## Browsing the components
