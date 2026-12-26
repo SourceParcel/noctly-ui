@@ -8,10 +8,15 @@
 
   <PropertyGroup>
     <PackageId>NoctlyUI.Blazor</PackageId>
-    <Version>1.0.3</Version>
+    <Version>1.0.4</Version>
     <Authors>Noctly UI</Authors>
-    <Description>AI-native Blazor components: streaming, token counters, prompt inputs, rate-limit states.</Description>
-    <PackageTags>blazor;components;ui;ai;llm;tailwind</PackageTags>
+    <Copyright>Copyright (c) 2026 Noctly UI</Copyright>
+    <Description>Free Blazor components for AI chat interfaces: chat bubbles, streaming text, prompt input, thinking skeleton, pricing card and toasts. Dark theme, compiled CSS, no Node.js. For Blazor Server and WebAssembly on .NET 8 and newer.</Description>
+    <PackageTags>blazor;blazor-components;razor;components;ui;ui-kit;ai;llm;chat;chatbot;streaming;dark-theme;tailwindcss</PackageTags>
+    <PackageProjectUrl>https://github.com/SourceParcel/noctly-ui</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/SourceParcel/noctly-ui</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageIcon>icon.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
   </PropertyGroup>
@@ -27,7 +32,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Include="README.md" Pack="true" PackagePath="/" />
+    <!-- NUGET.md is the page on nuget.org; README.md is the guide for the source kit. -->
+    <None Include="NUGET.md" Pack="true" PackagePath="/README.md" />
+    <None Include="icon.png" Pack="true" PackagePath="/" />
     <None Include="LICENSE.txt" Pack="true" PackagePath="/" />
     <None Include="THIRD_PARTY_NOTICES.txt" Pack="true" PackagePath="/" />
   </ItemGroup>

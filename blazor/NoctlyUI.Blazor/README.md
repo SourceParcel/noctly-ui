@@ -9,12 +9,12 @@ Two ways to get the components into your app — pick whichever fits how you wor
 
 ### Option A — NuGet package (recommended)
 
-A ready-to-use package is included in `nupkg/NoctlyUI.Blazor.1.0.3.nupkg`. Point NuGet
+A ready-to-use package is included in `nupkg/NoctlyUI.Blazor.1.0.4.nupkg`. Point NuGet
 at that folder once, then install normally, from your own app:
 
 ```bash
 dotnet nuget add source ./nupkg --name noctly-ui-local
-dotnet add package NoctlyUI.Blazor --version 1.0.3
+dotnet add package NoctlyUI.Blazor --version 1.0.4
 ```
 
 (Or in Visual Studio: Tools → NuGet Package Manager → Package Sources → add the
@@ -46,7 +46,15 @@ Full source, easiest to customize, no NuGet source setup — same approach used 
    ```html
    <link rel="stylesheet" href="_content/NoctlyUI.Blazor/css/noctly-ui.css" />
    ```
-4. **Enable interactivity.** In .NET 8 Blazor Web Apps, pages render as static HTML by
+4. **Remove Bootstrap.** The Blazor project template links it in the same file. Bootstrap has classes with the
+   same names (`border`, `px-4`, `gap-3`) and other values, and it overrides the kit. The `a` rule in the
+   template's `app.css` does the same to the links in `Navbar` and `Footer`.
+5. **Set the base classes** on `<body>` (or on an element around the components): some components take their
+   text color from it.
+   ```html
+   <body class="bg-base font-sans text-ink antialiased">
+   ```
+6. **Enable interactivity.** In .NET 8 Blazor Web Apps, pages render as static HTML by
    default — none of these components' `@bind`/`@onclick` will work unless the page (or
    the whole app) opts into an interactive render mode. The simplest is global, in `App.razor`:
    ```razor
@@ -54,7 +62,7 @@ Full source, easiest to customize, no NuGet source setup — same approach used 
    ```
    (or `InteractiveWebAssembly` / `InteractiveAuto` — see Microsoft's render-mode docs).
    This is easy to miss and produces no compile error — components just silently don't respond.
-5. Add the fonts (Space Grotesk, Inter, JetBrains Mono) via Google Fonts — see the demo
+7. Add the fonts (Space Grotesk, Inter, JetBrains Mono) via Google Fonts — see the demo
    hosts' `App.razor` / `index.html` for the exact `<link>` tags.
 
 ## Browsing the components

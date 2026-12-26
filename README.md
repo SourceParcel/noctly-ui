@@ -34,15 +34,21 @@ npm run dev
 
 The demo opens at `http://localhost:5173`. More in [react/README.md](react/README.md).
 
-**Blazor** (.NET 8, Server and WebAssembly)
+**Blazor** (.NET 8 and newer, Server and WebAssembly)
+
+```bash
+dotnet add package NoctlyUI.Blazor
+```
+
+The steps after that and an example are on [nuget.org](https://www.nuget.org/packages/NoctlyUI.Blazor). No Node.js needed.
+To run the demo page from the source:
 
 ```bash
 cd blazor
 dotnet run --project NoctlyUI.Blazor.Demo.Server
 ```
 
-A ready NuGet package is in `blazor/nupkg`. No Node.js needed. More in
-[blazor/NoctlyUI.Blazor/README.md](blazor/NoctlyUI.Blazor/README.md).
+More in [blazor/NoctlyUI.Blazor/README.md](blazor/NoctlyUI.Blazor/README.md).
 
 **HTML**
 
