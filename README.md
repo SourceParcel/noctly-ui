@@ -24,7 +24,16 @@ Dark theme, full source, free for personal and commercial projects.
 
 ## Start
 
-**React** (React 18, Tailwind CSS 3)
+**React** (React 18 and newer)
+
+```bash
+npm install noctly-ui
+```
+
+Ready CSS and TypeScript types, no Tailwind CSS needed. The steps after that and an example are on
+[npmjs.com](https://www.npmjs.com/package/noctly-ui).
+
+To change the components, take the source. It uses React 18 and Tailwind CSS 3:
 
 ```bash
 cd react
@@ -58,7 +67,7 @@ Open [html/ui-kit-free.html](html/ui-kit-free.html) in a browser. Tailwind and t
 
 - This is a UI kit. There is no backend and no AI API inside; the demo shows sample text.
 - Dark theme only.
-- The React components are JavaScript (JSX), without TypeScript types.
+- The React source is JavaScript (JSX). TypeScript types come with the npm package.
 
 ## Noctly UI Pro
 
